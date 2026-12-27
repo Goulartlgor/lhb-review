@@ -644,6 +644,9 @@ def main():
     except Exception as e:
         log(f"  龙虎榜抓取失败（跳过CSV更新）：{e}")
         stocks = buy = sell = org = []
+    if not stocks:
+        log("SKIP：当日龙虎榜无有效汇总数据（非交易日、数据未发布或接口异常），保留原数据")
+        return
 
     # 4. 组装（全部成功后才写回）
     pub = build_pub(zt_em, zt_ths, date_dash)
