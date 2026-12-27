@@ -2,7 +2,7 @@ name: Daily LHB update
 
 on:
   schedule:
-    - cron: '10 10 * * 1-5'
+    - cron: '0 10 * * 1-5'
   workflow_dispatch:
 
 permissions:
