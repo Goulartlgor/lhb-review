@@ -592,6 +592,12 @@ def build_review(indices, pub, date_dash):
             f"{'、'.join(g['name'] for g in pub['groups'][:2]) or '暂无明显主线'}领涨。"
             "关注主线持续性，控制仓位、勿追高位，仅供盘后复盘参考。"
         )
+    if len(text) > 200:
+        text = (
+            f"【盘后要闻】{date_short}，沪指{text_price(sh)}，深成指{text_price(sz)}，"
+            f"创业板指{text_price(cy)}。成交约{amount_total:.2f}万亿，"
+            f"{limit_up}股涨停、连板{lian}家。关注主线持续性，控制仓位，仅供复盘参考。"
+        )
     return {
         "dateS": date_dash[5:].replace("-", "."),
         "week": "周" + "一二三四五六日"[datetime.date.fromisoformat(date_dash).weekday()],
