@@ -171,6 +171,43 @@
   @media(max-width:640px){.stats{grid-template-columns:1fr}.modal{padding:6px}.modal-panel{max-height:98vh}.modal-body{padding:10px}}
   @media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.filters .fld{min-width:100%}}
   @media(max-width:640px){.stats{grid-template-columns:1fr}}
+  @media(max-width:640px){
+    .wrap{padding:10px 10px 36px}
+    header.top{border-radius:10px;padding:16px 14px 14px;padding-right:78px;margin-bottom:10px}
+    header.top h1{font-size:20px;line-height:1.25}
+    header.top p{font-size:12px;line-height:1.55;padding-right:4px}
+    .themebtn{right:10px;top:12px;padding:6px 8px;font-size:12px}
+    .meta{gap:5px;margin-top:9px}
+    .meta span{font-size:11px;padding:3px 8px}
+    .viewbar{gap:6px;margin:0 -10px 10px;padding:0 10px 3px;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+    .vbtn{flex:none;padding:9px 13px;font-size:13px}
+    .card{padding:12px;border-radius:10px;margin-bottom:10px}
+    .filters{gap:8px}
+    .filters .fld{min-width:100%!important}
+    .filters input,.filters select{font-size:16px;padding:8px 10px}
+    .filters .btn{flex:1}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+    .stat{padding:10px 11px}
+    .stat .v{font-size:18px}
+    .graph-tools{gap:8px}
+    .graph-tools select{font-size:16px;max-width:140px}
+    .graphwrap{gap:10px}
+    .graphbox{min-height:0;overflow-x:hidden}
+    .graphbox svg{min-height:420px}
+    .detail{min-height:auto;max-height:none;padding:12px}
+    .tablebox table{min-width:760px}
+    .tabs{gap:6px;overflow-x:auto;flex-wrap:nowrap;margin:0 -12px 12px;padding:0 12px 3px;-webkit-overflow-scrolling:touch}
+    .tab{flex:none;padding:8px 12px;font-size:13px}
+    .modal{padding:0}
+    .modal-panel{width:100%;height:100vh;max-height:100vh;border-radius:0}
+    .modal-head{padding:12px 14px}
+    .modal-body{padding:10px 12px}
+    .pubctrl{gap:8px}
+    .pubctrl .fld{min-width:100%!important}
+    .seg{width:100%;overflow-x:auto}
+    .seg button{flex:1}
+    .canvasbox{padding:6px}
+  }
 </style>
 </head>
 <body>
@@ -554,7 +591,8 @@
   function renderGraph(){
     var box=$("graphbox");
     if(!graph){box.innerHTML=sanitizeRenderedHtml('<div class="empty">当前筛选条件下没有席位数据，试试调整日期或关键词。</div>');$("gStats").innerHTML="";$("gInfo").textContent="";return}
-    var W=920,H=600,maxE=layout(graph.nodes,graph.edges,W,H);
+    var mobile=window.matchMedia("(max-width:640px)").matches;
+    var W=mobile?360:920,H=mobile?620:600,maxE=layout(graph.nodes,graph.edges,W,H);
     var byIdx={};graph.nodes.forEach(function(nd){byIdx[nd.i]=nd});
     var h='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet">';
     h+='<text class="axis" x="'+Math.round(W*0.24)+'" y="24" text-anchor="middle">营业部席位</text>';
@@ -569,7 +607,8 @@
       if(isDept)h+='<circle class="nd" data-i="'+nd.i+'" cx="'+nd.x.toFixed(1)+'" cy="'+nd.y.toFixed(1)+'" r="'+nd.r.toFixed(1)+'" fill="'+col+'"><title>'+escapeHtml(nd.label)+' 净额 '+fmtWan(nd.net)+'万</title></circle>';
       else h+='<rect class="nd" data-i="'+nd.i+'" x="'+(nd.x-nd.r).toFixed(1)+'" y="'+(nd.y-nd.r*0.72).toFixed(1)+'" width="'+(nd.r*2).toFixed(1)+'" height="'+(nd.r*1.44).toFixed(1)+'" rx="3" fill="'+col+'"><title>'+escapeHtml(nd.label)+' 净额 '+fmtWan(nd.net)+'万</title></rect>';
       var anchor=isDept?"end":"start",tx=nd.x+(isDept?-nd.r-5:nd.r+5);
-      h+='<text x="'+tx.toFixed(1)+'" y="'+(nd.y+4).toFixed(1)+'" text-anchor="'+anchor+'">'+escapeHtml(nd.label.length>16?nd.label.slice(0,15)+"…":nd.label)+'</text>';
+      var labelLimit=mobile?8:16;
+      h+='<text x="'+tx.toFixed(1)+'" y="'+(nd.y+4).toFixed(1)+'" text-anchor="'+anchor+'">'+escapeHtml(nd.label.length>labelLimit?nd.label.slice(0,labelLimit-1)+"…":nd.label)+'</text>';
     });
     h+='</svg>';
     box.innerHTML=sanitizeRenderedHtml(h);
