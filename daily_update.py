@@ -569,18 +569,29 @@ def build_review(indices, pub, date_dash):
     amount_total = sum(i.get("amount", 0) for i in [sh, sz]) / 1e12
     limit_up = len(pub["rows"])
     lian = sum(1 for r in pub["rows"] if r["board"] >= 2)
-    top_groups = "、".join(g["name"] for g in pub["groups"][:3])
+    top_groups = "、".join(g["name"] for g in pub["groups"][:3]) or "暂无明显主线"
     def pct(x):
         return f"{'+' if x>0 else ''}{x:.2f}%"
+    def text_price(index):
+        price = index.get("price", "—")
+        return f"{price}点（{pct(index.get('chg', 0))}）"
+
+    date_short = date_dash[5:].replace("-", ".")
     text = (
-        f"收盘了，聊聊今天（{date_dash[5:]}）的盘面。\n\n"
-        f"三大指数分化：沪指收{sh.get('price','—')}点，{pct(sh.get('chg',0))}；"
-        f"深成指{pct(sz.get('chg',0))}，创业板指{pct(cy.get('chg',0))}。\n\n"
-        f"两市成交约{amount_total:.2f}万亿；全天{limit_up}股涨停，其中连板{lian}家。"
-        f"盘面上{top_groups}等题材领涨，赚钱效应集中在结构端。\n\n"
-        f"结构性行情里，选对方向比猜点位更重要。跟着资金主线走，控制仓位，别追高位连板。\n\n"
-        "投资有风险，入市需谨慎，本文章只是个人观点，不代表投资建议。"
+        f"【盘后要闻】{date_short}，三大指数分化：沪指收{text_price(sh)}，"
+        f"深成指{text_price(sz)}，创业板指{text_price(cy)}。两市成交约"
+        f"{amount_total:.2f}万亿；全天{limit_up}股涨停、连板{lian}家，"
+        f"{top_groups}领涨。重点关注主线持续性与情绪变化，控制仓位、勿追高位。"
+        "仅供盘后复盘参考。"
     )
+    if len(text) > 200:
+        text = (
+            f"【盘后要闻】{date_short}，沪指{text_price(sh)}，深成指{text_price(sz)}，"
+            f"创业板指{text_price(cy)}。两市成交约{amount_total:.2f}万亿；"
+            f"{limit_up}股涨停、连板{lian}家，"
+            f"{'、'.join(g['name'] for g in pub['groups'][:2]) or '暂无明显主线'}领涨。"
+            "关注主线持续性，控制仓位、勿追高位，仅供盘后复盘参考。"
+        )
     return {
         "dateS": date_dash[5:].replace("-", "."),
         "week": "周" + "一二三四五六日"[datetime.date.fromisoformat(date_dash).weekday()],
