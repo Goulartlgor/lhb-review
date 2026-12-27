@@ -906,7 +906,7 @@
     }).sort(function(a,b){return b.sum-a.sum});
     if(!rows.length){$("resCanvasBox").style.display="none";$("resImgStat").textContent="没有符合条件的个股";return}
     var cv=$("resCanvas"),ctx=cv.getContext("2d");
-    var W=1000,PAD=26,HEAD=120,CARDH=180,GAP=10,FOOT=78;
+    var W=1000,PAD=26,HEAD=120,CARDH=170,GAP=6,FOOT=78;
     var H=HEAD+rows.length*(CARDH+GAP)+FOOT;
     var dpr=Math.max(window.devicePixelRatio||1,2);
     cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+"px";cv.style.height=H+"px";
@@ -952,38 +952,38 @@
       // 第2行: 涨停原因 + 连板（徽章下方整行，宽度加大）
       ctx.textAlign="left";
       var reason=r.reason;
-      ctx.fillStyle="#8a94a6";ctx.font=PF("None",14,null);ctx.fillText("涨停原因",x+20,y+80);
-      ctx.fillStyle="#d0322b";ctx.font=PF("600",16,null);
+      ctx.fillStyle="#8a94a6";ctx.font=PF("600",16,null);ctx.fillText("涨停原因",x+20,y+72);
+      ctx.fillStyle="#d0322b";ctx.font=PF("600",18,null);
       var rtxt=reason+(r.high?" · "+r.high:"");
       var maxRW=w-140;
       while(ctx.measureText(rtxt).width>maxRW&&rtxt.length>1)rtxt=rtxt.slice(0,-1);
       if(rtxt!==reason+(r.high?" · "+r.high:""))rtxt=rtxt.slice(0,-1)+"…";
-      ctx.fillText(rtxt,x+96,y+80);
+      ctx.fillText(rtxt,x+108,y+72);
       // 分隔线
-      ctx.fillStyle="#eef1f6";ctx.fillRect(x+18,y+94,w-36,1);
+      ctx.fillStyle="#eef1f6";ctx.fillRect(x+18,y+84,w-36,1);
       // 资金合力条：机构净买 + 游资净买（动态定位，避免长短不一时重叠）
-      ctx.fillStyle="#f7f9fc";roundRect(ctx,x+16,y+104,w-32,62,7);ctx.fill();
+      ctx.fillStyle="#f7f9fc";roundRect(ctx,x+16,y+92,w-32,50,7);ctx.fill();
       var cx=x+28,orgTxt="+"+fmt(r.org,0)+"万",hotTxt="+"+fmt(r.hot,0)+"万";
       ctx.textAlign="left";
-      ctx.fillStyle="#33415c";ctx.font=PF("600",15,null);ctx.fillText("机构净买",cx,y+129);
+      ctx.fillStyle="#33415c";ctx.font=PF("600",17,null);ctx.fillText("机构净买",cx,y+123);
       cx+=ctx.measureText("机构净买").width+10;
-      ctx.fillStyle="#1565c0";ctx.font=PF("bold",17,null);ctx.fillText(orgTxt,cx,y+129);
+      ctx.fillStyle="#1565c0";ctx.font=PF("bold",19,null);ctx.fillText(orgTxt,cx,y+123);
       cx+=ctx.measureText(orgTxt).width+14;
-      ctx.fillStyle="#9aa5b5";ctx.font=PF("400",16,null);ctx.fillText("+",cx,y+129);
+      ctx.fillStyle="#9aa5b5";ctx.font=PF("400",18,null);ctx.fillText("+",cx,y+123);
       cx+=ctx.measureText("+").width+14;
-      ctx.fillStyle="#33415c";ctx.font=PF("600",15,null);ctx.fillText("游资净买",cx,y+129);
+      ctx.fillStyle="#33415c";ctx.font=PF("600",17,null);ctx.fillText("游资净买",cx,y+123);
       cx+=ctx.measureText("游资净买").width+10;
-      ctx.fillStyle="#c62828";ctx.font=PF("bold",17,null);ctx.fillText(hotTxt,cx,y+129);
+      ctx.fillStyle="#c62828";ctx.font=PF("bold",19,null);ctx.fillText(hotTxt,cx,y+123);
       // 买入席位名单（下一行）
-      ctx.fillStyle="#8a94a6";ctx.font=PF("None",13,null);
-      ctx.fillText("买入席位",x+28,y+154);
-      ctx.fillStyle="#374151";ctx.font=PF("None",13,null);
+      ctx.fillStyle="#8a94a6";ctx.font=PF("600",15,null);
+      ctx.fillText("买入席位",x+28,y+158);
+      ctx.fillStyle="#374151";ctx.font=PF("None",15,null);
       var hots=r.hotList.map(function(h){return h.name+" +"+fmt(h.net,0)});
       var htxt=hots.length?hots.join("  /  "):"—";
-      var maxHW=w-130;
+      var maxHW=w-150;
       while(ctx.measureText(htxt).width>maxHW&&htxt.length>1)htxt=htxt.slice(0,-1);
       if(htxt!==(hots.length?hots.join("  /  "):"—"))htxt=htxt.slice(0,-1)+"…";
-      ctx.fillText(htxt,x+92,y+154);
+      ctx.fillText(htxt,x+112,y+158);
       y+=CARDH+GAP;
     });
     // 底部
